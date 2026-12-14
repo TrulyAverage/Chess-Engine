@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://ro47v7jgaavg"]
+
+[ext_resource type="FontFile" uid="uid://iqqjjvi0ent6" path="res://fonts/JetBrainsMono[wght].ttf" id="1_0fbet"]
+
+[sub_resource type="GDScript" id="GDScript_l6cm7"]
+script/source = "extends Control
+
+func _ready() -> void:
+	$Center/VBox/Play.pressed.connect(func(): get_tree().change_scene_to_file(\"res://scenes/board.tscn\"))
+	$Center/VBox/Quit.pressed.connect(func(): get_tree().quit())
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_ni3vh"]
+font = ExtResource("1_0fbet")
+font_size = 64
+
+[node name="Control" type="Control" unique_id=995469643]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_l6cm7")
+
+[node name="Panel" type="Panel" parent="." unique_id=281564992]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1037914086]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center" unique_id=1161210981]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Center/VBox" unique_id=744044183]
+layout_mode = 2
+text = "Chess"
+label_settings = SubResource("LabelSettings_ni3vh")
+horizontal_alignment = 1
+
+[node name="Play" type="Button" parent="Center/VBox" unique_id=2116233757]
+custom_minimum_size = Vector2(240, 64)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_0fbet")
+theme_override_font_sizes/font_size = 32
+text = "Play"
+
+[node name="Quit" type="Button" parent="Center/VBox" unique_id=696076905]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_0fbet")
+theme_override_font_sizes/font_size = 24
+text = "Quit"

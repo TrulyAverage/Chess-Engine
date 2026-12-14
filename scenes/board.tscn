@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bo0bw07kx6vie"]
+
+[ext_resource type="Texture2D" uid="uid://cb53lex15rhk7" path="res://boards/brown.png" id="1_bw3vb"]
+
+[sub_resource type="GDScript" id="GDScript_tx6nw"]
+
+[node name="Board" type="Node2D" unique_id=471876301]
+script = SubResource("GDScript_tx6nw")
+
+[node name="BoardSprite" type="Sprite2D" parent="." unique_id=2096499111]
+position = Vector2(300, 12)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_bw3vb")
+centered = false
